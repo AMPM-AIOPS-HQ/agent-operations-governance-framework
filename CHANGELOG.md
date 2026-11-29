@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3
+
+Adds a runnable layer. No v0.2 content was removed; the README "not included" rows and the code-license lines were reworded because the repository now contains code.
+
+- Dry-run demo: `scripts/validate_demo.py` runs a work order through four gates (format, scope, status, evidence) and writes a `success`, `failure` or `unknown` receipt; example work order, three example receipts and tests. Standard library only, no network.
+- Guard example: `scripts/guard_demo.py` checks before an action (default deny) and before a "done" claim (needs a success receipt for the current work order), and logs every decision.
+- Ground rules the demo enforces: do not report what did not happen, keep the evidence, no evidence means `unknown`, a failure keeps its original error, the agent's own word is not evidence.
+- README quick start: four lines with the expected result. New documents: `docs/minimal-demo.md` and `docs/guard-demo.md`, in English and Traditional Chinese.
+
 ## v0.2
 
 Additions drawn from operating the framework. No v0.1 content was removed; three sentences were reworded where they conflicted with the additions (the policy-version clause in the lifecycle, the acceptance step, and the "not included" row in the README).

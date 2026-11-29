@@ -4,7 +4,7 @@
 
 <p align="center">
   <img alt="type" src="https://img.shields.io/badge/type-whitepaper-1A1A1A?style=flat-square">
-  <img alt="status" src="https://img.shields.io/badge/version-v0.2-6B6358?style=flat-square">
+  <img alt="status" src="https://img.shields.io/badge/version-v0.3-6B6358?style=flat-square">
   <img alt="docs license" src="https://img.shields.io/badge/docs-CC%20BY--SA%204.0-5B7A72?style=flat-square">
   <img alt="vendor neutral" src="https://img.shields.io/badge/model-vendor%20neutral-6B6358?style=flat-square">
   <img alt="not a certification" src="https://img.shields.io/badge/not-a%20certification-8A8175?style=flat-square">
@@ -44,6 +44,16 @@ AOGF is a **vendor-neutral governance whitepaper** with blank templates. It turn
 
 > [!TIP]
 > **Live MVP — one system, three parts.** This framework is the governance system behind our AI-tool site **[ampm-aiops.com](https://ampm-aiops.com/?utm_source=github&utm_medium=readme&utm_campaign=aogf)**, which AI agents run under it every day. Its output — open AI-tool pricing data, every row with an official source URL and a last-verified date — is published in **[awesome-ai-tools-pricing](https://github.com/AMPM-AIOPS-HQ/awesome-ai-tools-pricing)**.
+
+## What's new in v0.3
+
+v0.3 adds something you can run. Nothing from v0.2 is removed.
+
+| Area | Added |
+| --- | --- |
+| Dry-run demo | A work order goes through four gates (format, scope, status, evidence) and leaves a `success`, `failure` or `unknown` receipt. Python 3.9+, no server, keys or network. See [minimal-demo.md](docs/minimal-demo.md) |
+| Guard example | Checks before an action and before anyone says "done": default deny, no "done" without a success receipt, every decision logged. See [guard-demo.md](docs/guard-demo.md) |
+| Ground rules | Do not report what did not happen, keep the evidence, no evidence means `unknown`, a failure keeps its original error, the agent's own word is not evidence |
 
 ## What's new in v0.2
 
@@ -193,6 +203,16 @@ AOGF（Agent Operations Governance Framework）是一份**不綁定模型或供�
 
 > [!TIP]
 > **實際運作中的 MVP：一套系統、三個部分。** 這套框架就是我們 AI 工具站 **[ampm-aiops.com](https://ampm-aiops.com/?utm_source=github&utm_medium=readme&utm_campaign=aogf)** 背後的治理系統，網站每天由 AI 代理在這套系統下運作。它的產出——公開的 AI 工具價格資料，每一筆都附官方來源與查核日期——公開在 **[awesome-ai-tools-pricing](https://github.com/AMPM-AIOPS-HQ/awesome-ai-tools-pricing)**。
+
+## v0.3 新增了什麼
+
+v0.3 加入可以實際跑的東西。v0.2 的內容沒有移除。
+
+| 範圍 | 新增 |
+| --- | --- |
+| 乾跑示範 | 工作單經過四道閘門（格式、範圍、狀態、證據），留下 `success`、`failure` 或 `unknown` 收據。只要 Python 3.9 以上，不用主機、金鑰、網路。見 [minimal-demo.md](docs/minimal-demo.md#zh-tw) |
+| 守衛範例 | 動作之前、說「完成了」之前先檢查：沒列的動作一律不准、沒有成功收據不能說完成、每次判定都留紀錄。見 [guard-demo.md](docs/guard-demo.md#zh-tw) |
+| 基本原則 | 沒發生的事不能說有發生、要留證據、沒證據就是 `unknown`、失敗要保留原始錯誤、Agent 自己說的不算證據 |
 
 ## v0.2 新增了什麼
 
