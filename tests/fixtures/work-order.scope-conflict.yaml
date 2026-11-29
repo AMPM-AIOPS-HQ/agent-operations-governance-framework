@@ -1,0 +1,23 @@
+# Failure fixture: an action is listed as both allowed and prohibited, so gate 2 (scope) must fail.
+id: "demo-002"
+title: "範圍衝突示範工作單"
+requested_by: "demo-user"
+owner: "demo-agent"
+purpose: "示範範圍檢查會擋下同時被允許與禁止的動作"
+allowed_actions:
+  - "讀取示範輸入"
+  - "執行本地驗證"
+  - "產生 JSON 收據"
+  - "連線外部服務"
+prohibited_actions:
+  - "連線外部服務"
+  - "修改正式環境"
+  - "寫入非示範目錄"
+acceptance:
+  - "輸出狀態必須與實際結果一致"
+stop_conditions:
+  - "驗證程式回傳非零退出碼"
+expected_status: "failure"
+evidence_required:
+  - "原始錯誤或摘要"
+expiry: "2026-12-31T23:59:59Z"

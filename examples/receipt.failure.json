@@ -1,0 +1,22 @@
+{
+  "receipt_id": "receipt-demo-002-6e439c3c02a4",
+  "work_order_id": "demo-002",
+  "work_order_sha256": "22e5e5e2bbef969b36bc5b09f42b4e5aae0c68301dbfb912e2e53db121762aa3",
+  "work_order_path": "tests/fixtures/work-order.scope-conflict.yaml",
+  "status": "failure",
+  "expected_status": "failure",
+  "started_at": "2026-11-29T00:00:00Z",
+  "finished_at": "2026-11-29T00:00:00Z",
+  "actor": "demo-agent",
+  "verifier": "scripts/validate_demo.py",
+  "verification_command": "python3 scripts/validate_demo.py --work-order tests/fixtures/work-order.scope-conflict.yaml --now 2026-11-29T00:00:00Z --out examples/receipt.failure.json",
+  "exit_code": 1,
+  "evidence": [
+    "gate 1 format: pass (12/12 required fields present, not expired)",
+    "gate 2 scope: fail",
+    "gate 4 evidence: pass (status, exit_code and raw_error agree)"
+  ],
+  "raw_error": "scope: actions both allowed and prohibited: 連線外部服務",
+  "limitations": "Public demo only. Checks are local and illustrative; a passing receipt is not a production approval or a compliance certification.",
+  "revocation_or_cancellation_reason": null
+}

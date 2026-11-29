@@ -27,11 +27,11 @@
 AOGF is a **vendor-neutral governance whitepaper** with blank templates. It turns *who asked, what is allowed, who approved, when to stop and how to accept the result* into concrete work orders and checkpoints, so engineering, platform and security teams can govern AI agents in one shared language.
 
 > [!IMPORTANT]
-> **This repository contains a whitepaper and a blank framework only.**
+> **This repository contains a whitepaper, a blank framework and one small local demo.**
 >
 > | Included | Not included |
 > |---|---|
-> | Framework guidance: roles, lifecycle, checkpoints, record fields | Any executable code, tool or hosted service |
+> | Framework guidance: roles, lifecycle, checkpoints, record fields | Any production code, tool or hosted service (the only code is the local [dry-run demo](docs/minimal-demo.md)) |
 > | Blank work-order and receipt templates (every field empty) | Any organization's rule text, thresholds or internal procedures |
 > | A usage guide and one high-level case study of how the authors apply the framework | Operational details of that deployment |
 > | Design principles and stated limitations | Third-party certification, compliance attestation or performance guarantees |
@@ -125,6 +125,17 @@ flowchart LR
 | **3** | Run once; record versions, gate results, approval events and acceptance status | [`receipt.example.json`](examples/receipt.example.json) |
 | **4** | Sample receipts against real outcomes; tighten permissions and policy before widening scope | [`receipts-and-audit.md`](docs/receipts-and-audit.md) |
 
+**Try the dry-run demo** (Python 3.9+, no server, keys or network; details in [`minimal-demo.md`](docs/minimal-demo.md)):
+
+```bash
+git clone https://github.com/AMPM-AIOPS-HQ/agent-operations-governance-framework.git
+cd agent-operations-governance-framework
+python3 scripts/validate_demo.py --work-order examples/work-order.dry-run.yaml
+cat examples/receipt.success.json
+```
+
+Expected: the third command ends with `RESULT status=success exit_code=0 expected_status=success`, and the receipt shows `"status": "success"` with `"exit_code": 0`.
+
 ## 06 · Design principles
 
 | Principle | Meaning |
@@ -149,7 +160,7 @@ flowchart LR
 | Contributing | See [CONTRIBUTING.md](CONTRIBUTING.md): use fictional examples; never include real customers, credentials or internal paths |
 | Security | See [SECURITY.md](SECURITY.md): do not post exploitable details in public issues |
 | Docs and templates | CC BY-SA 4.0 ([LICENSE-DOCS.md](LICENSE-DOCS.md)) |
-| Code | Apache-2.0 ([LICENSE-CODE.md](LICENSE-CODE.md)); no code is included yet |
+| Code | Apache-2.0 ([LICENSE-CODE.md](LICENSE-CODE.md)); covers the dry-run demo in `scripts/` and `tests/` |
 | Brand | Brand names, trademarks and logos are not licensed under the above |
 
 ---
@@ -165,11 +176,11 @@ flowchart LR
 AOGF（Agent Operations Governance Framework）是一份**不綁定模型或供應商**的治理白皮書，附空白模板。它把「誰交辦、能做什麼、誰核准、什麼時候必須停、做完怎麼驗收」寫成可落地的工作單與檢查點，讓工程、平台與資安團隊用同一套語言管理 AI 代理。
 
 > [!IMPORTANT]
-> **這個儲存庫只有白皮書與空白框架。**
+> **這個儲存庫只有白皮書、空白框架，和一個在本機跑的小示範。**
 >
 > | 有 | 沒有 |
 > |---|---|
-> | 治理框架說明（角色、流程、檢查點、紀錄欄位） | 任何可執行的程式、工具或服務 |
+> | 治理框架說明（角色、流程、檢查點、紀錄欄位） | 任何正式環境用的程式、工具或服務（唯一的程式是本機[乾跑示範](docs/minimal-demo.md#zh-tw)） |
 > | 空白的工作單與收據模板（欄位都是空的） | 任何組織的規則原文、門檻或內部程序 |
 > | 使用說明，以及一份作者自身運作的高層次案例 | 該運作環境的操作細節 |
 > | 設計原則與範圍限制 | 第三方認證、合規證明或效果保證 |
@@ -263,6 +274,17 @@ flowchart LR
 | **3** | 執行一次，記錄版本、閘門結果、核准事件、驗收狀態 | [`receipt.example.json`](examples/receipt.example.json) |
 | **4** | 抽樣比對收據與實際結果，調整權限與政策後再擴大範圍 | [`receipts-and-audit.md`](docs/zh-TW/receipts-and-audit.md) |
 
+**試跑乾跑示範**（Python 3.9 以上，不用主機、金鑰、網路；說明見 [`minimal-demo.md`](docs/minimal-demo.md#zh-tw)）：
+
+```bash
+git clone https://github.com/AMPM-AIOPS-HQ/agent-operations-governance-framework.git
+cd agent-operations-governance-framework
+python3 scripts/validate_demo.py --work-order examples/work-order.dry-run.yaml
+cat examples/receipt.success.json
+```
+
+預期結果：第三行最後印出 `RESULT status=success exit_code=0 expected_status=success`，收據裡是 `"status": "success"`、`"exit_code": 0`。
+
 ## 06 · 設計原則
 
 | 原則 | 意思 |
@@ -287,7 +309,7 @@ flowchart LR
 | 修訂建議 | 見 [CONTRIBUTING.md](docs/zh-TW/CONTRIBUTING.md)：使用虛構範例，勿放入真實客戶、憑證或內部路徑 |
 | 安全回報 | 見 [SECURITY.md](docs/zh-TW/SECURITY.md)：勿在公開議題張貼可利用細節 |
 | 文件與模板授權 | CC BY-SA 4.0（[LICENSE-DOCS.md](LICENSE-DOCS.md)） |
-| 程式碼授權 | Apache-2.0（[LICENSE-CODE.md](LICENSE-CODE.md)；目前尚未包含程式碼） |
+| 程式碼授權 | Apache-2.0（[LICENSE-CODE.md](LICENSE-CODE.md)；適用 `scripts/` 與 `tests/` 裡的乾跑示範） |
 | 品牌 | 品牌名稱、商標與標誌不在上述授權範圍內 |
 
 ---

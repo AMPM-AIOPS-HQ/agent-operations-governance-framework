@@ -1,4 +1,4 @@
-This license applies to software source code only; this repository currently has no software source code.
+This license applies to software source code only. In this repository that is the dry-run demo in `scripts/` and `tests/`.
 
                                  Apache License
                            Version 2.0, January 2004
