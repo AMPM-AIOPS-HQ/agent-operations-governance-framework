@@ -71,6 +71,10 @@ python3 -m unittest discover -s tests
 
 The tests re-run the three cases at a fixed time and compare the results with the three receipt files in `examples/`.
 
+## Next: a guard
+
+The receipt is written after the run. [guard-demo.md](guard-demo.md) adds checks that run before an action and before anyone says "done".
+
 ## Limitations
 
 - The work order in `examples/` expires at `2026-12-31T23:59:59Z`. After that, the success case fails at the format gate. This is the gate working as designed. Change `expiry` to try it again.
@@ -151,6 +155,10 @@ python3 -m unittest discover -s tests
 ```
 
 測試會用固定時間重跑三個案例，再跟 `examples/` 裡的三個收據檔比對。
+
+## 下一步：守衛
+
+收據是跑完之後才寫的。[guard-demo.md](guard-demo.md#zh-tw) 加上動作之前、說「完成了」之前的檢查。
 
 ## 限制
 
