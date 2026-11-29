@@ -7,6 +7,14 @@ A small local demo of a work order, four gates and a receipt. It needs only Pyth
 > [!IMPORTANT]
 > This is a teaching demo. A `success` receipt here is **not** a production approval or a compliance certification.
 
+## Ground rules the demo enforces
+
+1. **Do not report what did not happen.** A run that was not executed is `pending`, never `success`.
+2. **Keep the evidence.** Every receipt records the start and end time, the work-order hash, the exact command and the exit code.
+3. **No evidence means `unknown`.** Missing proof is never guessed or filled in.
+4. **A failure keeps its original error.** The raw error stays in the receipt, and a failed run is never replaced by a successful-looking copy.
+5. **The agent's own word is not evidence.** The status comes from checks that ran, not from what the agent says it did.
+
 ## Run it
 
 ```bash
@@ -79,6 +87,14 @@ The tests re-run the three cases at a fixed time and compare the results with th
 
 > [!IMPORTANT]
 > 這只是教學示範。這裡的 `success` 收據**不是**生產核准，也不是合規認證。
+
+## 示範守住的基本原則
+
+1. **沒發生的事不能說有發生。** 沒執行的就是 `pending`，不能寫成 `success`。
+2. **要留證據。** 每張收據都記下開始與結束時間、工作單雜湊、實際執行的指令、退出碼。
+3. **沒有證據就是 `unknown`。** 缺的證據不猜、不補寫。
+4. **失敗要保留原始錯誤。** 原始錯誤留在收據裡，失敗的結果不能被一份看起來成功的版本蓋掉。
+5. **Agent 自己說的不算證據。** 狀態由實際跑過的檢查決定，不是看 Agent 說它做了什麼。
 
 ## 跑起來
 
