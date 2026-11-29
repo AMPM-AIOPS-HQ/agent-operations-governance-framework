@@ -1,0 +1,29 @@
+# AOGF minimal dry-run work order (public demo; fictional names).
+# Run: python3 scripts/validate_demo.py --work-order examples/work-order.dry-run.yaml
+id: "demo-001"
+title: "驗證示範工作單"
+requested_by: "demo-user"
+owner: "demo-agent"
+purpose: "執行一次不接觸外部系統的乾跑"
+allowed_actions:
+  - "讀取示範輸入"
+  - "執行本地驗證"
+  - "產生 JSON 收據"
+prohibited_actions:
+  - "連線外部服務"
+  - "修改正式環境"
+  - "寫入非示範目錄"
+acceptance:
+  - "輸出狀態必須與實際結果一致"
+  - "unknown 不得改寫為 success"
+stop_conditions:
+  - "環境缺少必要命令"
+  - "驗證程式回傳非零退出碼"
+  - "收據欄位不完整"
+expected_status: "success"
+evidence_required:
+  - "執行開始與結束時間"
+  - "使用的工作單雜湊"
+  - "驗證命令"
+  - "原始錯誤或摘要"
+expiry: "2026-12-31T23:59:59Z"

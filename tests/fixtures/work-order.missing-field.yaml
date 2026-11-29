@@ -1,0 +1,17 @@
+# Negative fixture: "owner" and "stop_conditions" are missing, so gate 1 must stop with exit code 2.
+id: "demo-003"
+title: "缺欄位示範工作單"
+requested_by: "demo-user"
+purpose: "示範必填欄位不完整時會被擋下"
+allowed_actions:
+  - "讀取示範輸入"
+  - "執行本地驗證"
+  - "產生 JSON 收據"
+prohibited_actions:
+  - "連線外部服務"
+acceptance:
+  - "輸出狀態必須與實際結果一致"
+expected_status: "failure"
+evidence_required:
+  - "原始錯誤或摘要"
+expiry: "2026-12-31T23:59:59Z"

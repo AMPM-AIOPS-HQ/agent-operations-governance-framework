@@ -1,0 +1,24 @@
+{
+  "receipt_id": "receipt-demo-001-2d3a606bed49",
+  "work_order_id": "demo-001",
+  "work_order_sha256": "688e6bc95963fa08ec10969e58c8fc113513d1e305daa34334b1adc22c60454f",
+  "work_order_path": "examples/work-order.dry-run.yaml",
+  "status": "success",
+  "expected_status": "success",
+  "started_at": "2026-11-29T00:00:00Z",
+  "finished_at": "2026-11-29T00:00:00Z",
+  "actor": "demo-agent",
+  "verifier": "scripts/validate_demo.py",
+  "verification_command": "python3 scripts/validate_demo.py --work-order examples/work-order.dry-run.yaml --now 2026-11-29T00:00:00Z --out examples/receipt.success.json",
+  "exit_code": 0,
+  "evidence": [
+    "gate 1 format: pass (12/12 required fields present, not expired)",
+    "gate 2 scope: pass (3 planned actions allowed, 0 prohibited actions triggered)",
+    "demo input read: 180 bytes, sha256 04219b8ba5a77403034f17ab90a92e9a268b09d15b671658cd99661bd7436d7f",
+    "gate 3 status: success matches the evidence above",
+    "gate 4 evidence: pass (status, exit_code and raw_error agree)"
+  ],
+  "raw_error": null,
+  "limitations": "Public demo only. Checks are local and illustrative; a passing receipt is not a production approval or a compliance certification.",
+  "revocation_or_cancellation_reason": null
+}

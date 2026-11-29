@@ -1,0 +1,2 @@
+AOGF demo input. The local check reads this file and records its size and SHA-256.
+If this file is missing or empty, the run cannot obtain evidence and the receipt says "unknown".
