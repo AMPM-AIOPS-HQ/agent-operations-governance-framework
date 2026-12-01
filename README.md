@@ -96,6 +96,7 @@ v0.2 adds what running the framework taught us. Nothing from v0.1 is removed.
 | 🧾 [`docs/receipts-and-audit.md`](docs/receipts-and-audit.md) | Recommended receipt fields, the journey record, incident notes that prevent repeats, hashes vs. signatures |
 | 🧭 [`docs/usage-guide.md`](docs/usage-guide.md) | Step-by-step adoption for one workflow, with weak-versus-strong examples |
 | 🔎 [`docs/case-study.md`](docs/case-study.md) | How the authors run it, what failed, and the trade-offs accepted |
+| 🧪 [`docs/test-report-v0.3.md`](docs/test-report-v0.3.md) | Independent AI-agent test record for v0.3; not a certification |
 | 📝 [`examples/work-order.example.yaml`](examples/work-order.example.yaml) | Blank work-order template |
 | 📄 [`examples/receipt.example.json`](examples/receipt.example.json) | Blank receipt template |
 
@@ -255,6 +256,7 @@ v0.2 加入的是實際運作這套框架之後學到的事。v0.1 的內容沒�
 | 🧾 [`docs/receipts-and-audit.md`](docs/zh-TW/receipts-and-audit.md) | 收據建議欄位、過程紀錄、能阻止重犯的事故紀錄、雜湊與簽章的界線 |
 | 🧭 [`docs/usage-guide.md`](docs/zh-TW/usage-guide.md) | 一條流程的逐步導入，附「寫得弱／寫得強」對照 |
 | 🔎 [`docs/case-study.md`](docs/zh-TW/case-study.md) | 作者自己怎麼運作、出過什麼問題、接受了哪些取捨 |
+| 🧪 [`docs/test-report-v0.3.md`](docs/test-report-v0.3.md) | v0.3 AI 代理獨立實測紀錄；非正式認證 |
 | 📝 [`examples/work-order.example.yaml`](examples/work-order.example.yaml) | 工作單空白模板 |
 | 📄 [`examples/receipt.example.json`](examples/receipt.example.json) | 收據空白模板 |
 

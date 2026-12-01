@@ -8,6 +8,7 @@ Adds a runnable layer. No v0.2 content was removed; the README "not included" ro
 - Guard example: `scripts/guard_demo.py` checks before an action (default deny) and before a "done" claim (needs a success receipt for the current work order), and logs every decision.
 - Ground rules the demo enforces: do not report what did not happen, keep the evidence, no evidence means `unknown`, a failure keeps its original error, the agent's own word is not evidence.
 - README quick start: four lines with the expected result. New documents: `docs/minimal-demo.md` and `docs/guard-demo.md`, in English and Traditional Chinese.
+- Independent AI-agent test record: [`docs/test-report-v0.3.md`](docs/test-report-v0.3.md), limited to the public dry-run demo and explicitly not a certification.
 
 ## v0.2
 
