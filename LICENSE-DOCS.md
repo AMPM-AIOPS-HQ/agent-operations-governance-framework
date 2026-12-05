@@ -17,4 +17,4 @@ Software source code - the dry-run demo, the closed-loop engine and their tests 
 
 # Not in this repository
 
-The authors' complete rule text, their production defenses, their internal policies, their operational receipts and their brand assets are not part of this repository and are not licensed here. The bundled `engine/policy.sample.md` is fictional placeholder content, not the authors' policy.
+The authors' complete rule text, their production defenses, their internal policies, their operational receipts and their brand assets are not part of this repository and are not licensed here. The bundled `engine/policy.sample.md` is a minimal test policy simplified from parts of the authors' governance principles; the complete official policy is not in this repository.

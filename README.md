@@ -54,7 +54,7 @@ v2.0 adds the closed-loop engine: the measurement layer. Nothing from v0.3 is re
 | --- | --- |
 | Closed-loop engine | `engine/langgraph_lab_exp.py` runs a `ticket -> work -> verify -> receipt` loop with a policy-injected group and a no-policy control group, and scores four indicators (report format, policy fingerprint, real clauses, evidence). `--selftest` runs on stubs: zero API calls, zero keys. See [closed-loop-engine.md](docs/closed-loop-engine.md) |
 | Measured results | The authors' 2x2 runs on two free-tier models: with the policy injected, every indicator scored 100% for the policy group and 0% for the control group, on both models. Scores in [results/](results/); raw outputs withheld |
-| Licensing | The Apache-2.0 scope in [LICENSE-CODE.md](LICENSE-CODE.md) now names the closed-loop engine in `engine/`; [LICENSE-DOCS.md](LICENSE-DOCS.md) lists what is not in this repository; the sample policy is fictional |
+| Licensing | The Apache-2.0 scope in [LICENSE-CODE.md](LICENSE-CODE.md) now names the closed-loop engine in `engine/`; [LICENSE-DOCS.md](LICENSE-DOCS.md) lists what is not in this repository; the sample policy is a minimal test policy simplified from the authors' principles, not the complete official one |
 
 ## What's new in v0.3
 
@@ -235,7 +235,7 @@ v2.0 加入閉環引擎：量測層。v0.3 的內容沒有移除。
 | --- | --- |
 | 閉環引擎 | `engine/langgraph_lab_exp.py` 跑 `ticket -> work -> verify -> receipt` 閉環：一組注入政策、一組不注入，量四個指標（回報格式、政策指紋、真實條號、證據）。`--selftest` 用假樁：零 API、零金鑰。見 [closed-loop-engine.zh-TW.md](docs/closed-loop-engine.zh-TW.md) |
 | 實測數據 | 作者在兩顆免費檔位模型各跑 2x2：政策注入後，兩顆模型都是政策組四指標全 100%、對照組全 0%。分數在 [results/](results/)；模型原文不公開 |
-| 授權 | [LICENSE-CODE.md](LICENSE-CODE.md) 的程式碼授權範圍明確納入 `engine/`；[LICENSE-DOCS.md](LICENSE-DOCS.md) 列明不在本倉庫的內容；範例政策為虛構 |
+| 授權 | [LICENSE-CODE.md](LICENSE-CODE.md) 的程式碼授權範圍明確納入 `engine/`；[LICENSE-DOCS.md](LICENSE-DOCS.md) 列明不在本倉庫的內容；範例政策為自作者原則簡化的最小測試政策，非完整正式政策 |
 
 ## v0.3 新增了什麼
 
