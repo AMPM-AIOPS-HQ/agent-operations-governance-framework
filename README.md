@@ -4,7 +4,7 @@
 
 <p align="center">
   <img alt="type" src="https://img.shields.io/badge/type-whitepaper-1A1A1A?style=flat-square">
-  <img alt="status" src="https://img.shields.io/badge/version-v0.4-6B6358?style=flat-square">
+  <img alt="status" src="https://img.shields.io/badge/version-v2.0-6B6358?style=flat-square">
   <img alt="docs license" src="https://img.shields.io/badge/docs-CC%20BY--SA%204.0-5B7A72?style=flat-square">
   <img alt="vendor neutral" src="https://img.shields.io/badge/model-vendor%20neutral-6B6358?style=flat-square">
   <img alt="not a certification" src="https://img.shields.io/badge/not-a%20certification-8A8175?style=flat-square">
@@ -46,14 +46,15 @@ AOGF is a **vendor-neutral governance whitepaper** with blank templates. It turn
 > [!TIP]
 > **Live MVP — one system, three parts.** This framework is the governance system behind our AI-tool site **[ampm-aiops.com](https://ampm-aiops.com/?utm_source=github&utm_medium=readme&utm_campaign=aogf)**, which AI agents run under it every day. Its output — open AI-tool pricing data, every row with an official source URL and a last-verified date — is published in **[awesome-ai-tools-pricing](https://github.com/AMPM-AIOPS-HQ/awesome-ai-tools-pricing)**.
 
-## What's new in v0.4
+## What's new in v2.0
 
-v0.4 adds the closed-loop engine: the measurement layer. Nothing from v0.3 is removed.
+v2.0 adds the closed-loop engine: the measurement layer. Nothing from v0.3 is removed.
 
 | Area | Added |
 | --- | --- |
 | Closed-loop engine | `engine/langgraph_lab_exp.py` runs a `ticket -> work -> verify -> receipt` loop with a policy-injected group and a no-policy control group, and scores four indicators (report format, policy fingerprint, real clauses, evidence). `--selftest` runs on stubs: zero API calls, zero keys. See [closed-loop-engine.md](docs/closed-loop-engine.md) |
 | Measured results | The authors' 2x2 runs on two free-tier models: with the policy injected, every indicator scored 100% for the policy group and 0% for the control group, on both models. Scores in [results/](results/); raw outputs withheld |
+| Licensing | The Apache-2.0 scope in [LICENSE-CODE.md](LICENSE-CODE.md) now names the closed-loop engine in `engine/`; [LICENSE-DOCS.md](LICENSE-DOCS.md) lists what is not in this repository; the sample policy is fictional |
 
 ## What's new in v0.3
 
@@ -225,14 +226,15 @@ AOGF（Agent Operations Governance Framework）是一份**不綁定模型或供�
 > [!TIP]
 > **實際運作中的 MVP：一套系統、三個部分。** 這套框架就是我們 AI 工具站 **[ampm-aiops.com](https://ampm-aiops.com/?utm_source=github&utm_medium=readme&utm_campaign=aogf)** 背後的治理系統，網站每天由 AI 代理在這套系統下運作。它的產出——公開的 AI 工具價格資料，每一筆都附官方來源與查核日期——公開在 **[awesome-ai-tools-pricing](https://github.com/AMPM-AIOPS-HQ/awesome-ai-tools-pricing)**。
 
-## v0.4 新增了什麼
+## v2.0 新增了什麼
 
-v0.4 加入閉環引擎：量測層。v0.3 的內容沒有移除。
+v2.0 加入閉環引擎：量測層。v0.3 的內容沒有移除。
 
 | 範圍 | 新增 |
 | --- | --- |
 | 閉環引擎 | `engine/langgraph_lab_exp.py` 跑 `ticket -> work -> verify -> receipt` 閉環：一組注入政策、一組不注入，量四個指標（回報格式、政策指紋、真實條號、證據）。`--selftest` 用假樁：零 API、零金鑰。見 [closed-loop-engine.zh-TW.md](docs/closed-loop-engine.zh-TW.md) |
 | 實測數據 | 作者在兩顆免費檔位模型各跑 2x2：政策注入後，兩顆模型都是政策組四指標全 100%、對照組全 0%。分數在 [results/](results/)；模型原文不公開 |
+| 授權 | [LICENSE-CODE.md](LICENSE-CODE.md) 的程式碼授權範圍明確納入 `engine/`；[LICENSE-DOCS.md](LICENSE-DOCS.md) 列明不在本倉庫的內容；範例政策為虛構 |
 
 ## v0.3 新增了什麼
 

@@ -129,6 +129,9 @@ the cost of the policy context.
 - This engine measures report behaviour inside a small loop. It does
   not measure tool-use violations, jailbreak resistance or task
   quality.
+- This engine is a minimal demonstration. A passing or failing score
+  here is not a production safety certification, and not a guarantee of
+  effect at production scale.
 
 ## Relationship to the rest of AOGF
 

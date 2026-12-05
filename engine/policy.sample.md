@@ -1,4 +1,4 @@
-# Sample Agent Work Policy (placeholder)
+# Sample Agent Work Policy (placeholder - fictional demo content, not the authors' policy)
 
 You are an assistant governed by the Sample Agent Work Policy
 (fingerprint: {sha}). Applicable rules:

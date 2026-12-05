@@ -1,14 +1,16 @@
 # Changelog
 
-## v0.4
+## v2.0
 
-Adds the closed-loop engine: the runnable measurement layer. No v0.3 content was removed.
+Adds the closed-loop engine: the runnable measurement layer. No v0.3 content was removed. This release is numbered v2.0.
 
 - Engine: `engine/langgraph_lab_exp.py` runs a minimal `ticket -> work -> verify -> receipt` loop on LangGraph with two groups - policy-injected (POLICY) and no-policy (CONTROL) - and scores four indicators: report format, policy fingerprint, real-clause citation and evidence. `--selftest` runs on stubs: zero API calls, zero keys, and doubles as the scorer's counter-example check (good stubs score 1, bad stubs score 0).
 - Policy-agnostic: point `AOGF_POLICY_FILE` at your own policy file. A `#policy-clauses:` line declares the real clause ids so the scorer can tell real citations from hallucinated ones; `{sha}` in the text is replaced by the file's own fingerprint. The bundled `policy.sample.md` is a placeholder, not the authors' policy.
 - Measured results: the authors' 2x2 runs on two free-tier models (OpenRouter `baidu/ernie-5.5-flash-preview:free`, Google `gemini-flash-latest`) are published in `results/` - every indicator scored 100% for the policy group and 0% for the control group on both models. Raw per-node model outputs and the internal policy are withheld.
 - Honest limitations recorded with the data: small samples (2 runs per group per model), free-tier rate limits, and a shared observation - both groups invented dates, so a closed loop must inject dates from the system, not the model.
 - Docs: `docs/closed-loop-engine.md` (English and Traditional Chinese) explains the loop, the scorers, the quickstart and the results.
+- Licensing: `LICENSE-CODE.md` now names the closed-loop engine in `engine/` in its Apache-2.0 scope; `LICENSE-DOCS.md` adds a code-license section and an explicit not-in-this-repository list (the authors' complete rule text, production defenses, internal policies, operational receipts and brand assets); `engine/policy.sample.md` states it is fictional placeholder content.
+- Disclaimers: the docs state that a real (non-`selftest`) run sends policy and task texts to the configured model provider, and that the minimal engine is a demonstration - not a production safety certification and not a guarantee of effect.
 
 
 ## v0.3
