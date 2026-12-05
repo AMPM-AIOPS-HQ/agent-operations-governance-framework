@@ -69,6 +69,11 @@ python langgraph_lab_exp.py              # 2 runs per group
 python walk_once.py                      # watch one walk with raw output
 ```
 
+**Data boundary**: running a real experiment (not `--selftest`) sends
+your policy and task texts to the model provider you configure. Feed it
+only content you are authorized to send to that provider. `--selftest`
+sends nothing anywhere.
+
 ## Plug in your own policy
 
 The engine is policy-agnostic. Point it at your own policy file:
