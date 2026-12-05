@@ -109,6 +109,7 @@ v0.2 adds what running the framework taught us. Nothing from v0.1 is removed.
 | 🔎 [`docs/case-study.md`](docs/case-study.md) | How the authors run it, what failed, and the trade-offs accepted |
 | 🧪 [`docs/test-report-v0.3.md`](docs/test-report-v0.3.md) | Independent AI-agent test record for v0.3; not a certification |
 | 🔂 [`docs/closed-loop-engine.md`](docs/closed-loop-engine.md) | The runnable measurement layer: policy-injected vs. control loop, four scored indicators |
+| 📊 [`docs/operating-record.md`](docs/operating-record.md) | The authors' production numbers: receipt counts with method, engine results, and what anyone can verify |
 | 📝 [`examples/work-order.example.yaml`](examples/work-order.example.yaml) | Blank work-order template |
 | 📄 [`examples/receipt.example.json`](examples/receipt.example.json) | Blank receipt template |
 
@@ -289,6 +290,7 @@ v0.2 加入的是實際運作這套框架之後學到的事。v0.1 的內容沒�
 | 🔎 [`docs/case-study.md`](docs/zh-TW/case-study.md) | 作者自己怎麼運作、出過什麼問題、接受了哪些取捨 |
 | 🧪 [`docs/test-report-v0.3.md`](docs/test-report-v0.3.md) | v0.3 AI 代理獨立實測紀錄；非正式認證 |
 | 🔂 [`docs/closed-loop-engine.zh-TW.md`](docs/closed-loop-engine.zh-TW.md) | 可跑的量測層：政策注入組對照組閉環、四指標計分 |
+| 📊 [`docs/operating-record.zh-TW.md`](docs/operating-record.zh-TW.md) | 作者正式環境的營運數字：收據計數與方法、引擎實測、任何人可自行驗證的入口 |
 | 📝 [`examples/work-order.example.yaml`](examples/work-order.example.yaml) | 工作單空白模板 |
 | 📄 [`examples/receipt.example.json`](examples/receipt.example.json) | 收據空白模板 |
 
