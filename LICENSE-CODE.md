@@ -1,4 +1,4 @@
-This license applies to software source code only. In this repository that is the dry-run demo in `scripts/` and `tests/`.
+This license applies to software source code only. In this repository that is the dry-run demo, the closed-loop engine and their tests in `scripts/`, `engine/` and `tests/`.
 
                                  Apache License
                            Version 2.0, January 2004
