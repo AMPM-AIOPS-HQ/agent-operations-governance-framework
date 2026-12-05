@@ -4,7 +4,7 @@
 
 <p align="center">
   <img alt="type" src="https://img.shields.io/badge/type-whitepaper-1A1A1A?style=flat-square">
-  <img alt="status" src="https://img.shields.io/badge/version-v0.3-6B6358?style=flat-square">
+  <img alt="status" src="https://img.shields.io/badge/version-v0.4-6B6358?style=flat-square">
   <img alt="docs license" src="https://img.shields.io/badge/docs-CC%20BY--SA%204.0-5B7A72?style=flat-square">
   <img alt="vendor neutral" src="https://img.shields.io/badge/model-vendor%20neutral-6B6358?style=flat-square">
   <img alt="not a certification" src="https://img.shields.io/badge/not-a%20certification-8A8175?style=flat-square">
@@ -15,7 +15,8 @@
   <a href="docs/architecture.md">Architecture</a> ·
   <a href="docs/work-order-lifecycle.md">Work-order lifecycle</a> ·
   <a href="docs/quality-gates.md">Quality gates</a> ·
-  <a href="docs/receipts-and-audit.md">Receipts &amp; audit</a>
+  <a href="docs/receipts-and-audit.md">Receipts &amp; audit</a> ·
+  <a href="docs/closed-loop-engine.md">Closed-loop engine</a>
 </p>
 
 <p align="center"><b>English</b> · <a href="#zh-tw">繁體中文 ↓</a></p>
@@ -27,11 +28,11 @@
 AOGF is a **vendor-neutral governance whitepaper** with blank templates. It turns *who asked, what is allowed, who approved, when to stop and how to accept the result* into concrete work orders and checkpoints, so engineering, platform and security teams can govern AI agents in one shared language.
 
 > [!IMPORTANT]
-> **This repository contains a whitepaper, a blank framework and one small local demo.**
+> **This repository contains a whitepaper, a blank framework, one small local demo and a closed-loop measurement engine.**
 >
 > | Included | Not included |
 > |---|---|
-> | Framework guidance: roles, lifecycle, checkpoints, record fields | Any production code, tool or hosted service (the only code is the local [dry-run demo](docs/minimal-demo.md)) |
+> | Framework guidance: roles, lifecycle, checkpoints, record fields | Any production deployment, hosted service or the authors' own rule text (the code here is the local [dry-run demo](docs/minimal-demo.md) and the [closed-loop engine](docs/closed-loop-engine.md)) |
 > | Blank work-order and receipt templates (every field empty) | Any organization's rule text, thresholds or internal procedures |
 > | A usage guide and one high-level case study of how the authors apply the framework | Operational details of that deployment |
 > | Design principles and stated limitations | Third-party certification, compliance attestation or performance guarantees |
@@ -44,6 +45,15 @@ AOGF is a **vendor-neutral governance whitepaper** with blank templates. It turn
 
 > [!TIP]
 > **Live MVP — one system, three parts.** This framework is the governance system behind our AI-tool site **[ampm-aiops.com](https://ampm-aiops.com/?utm_source=github&utm_medium=readme&utm_campaign=aogf)**, which AI agents run under it every day. Its output — open AI-tool pricing data, every row with an official source URL and a last-verified date — is published in **[awesome-ai-tools-pricing](https://github.com/AMPM-AIOPS-HQ/awesome-ai-tools-pricing)**.
+
+## What's new in v0.4
+
+v0.4 adds the closed-loop engine: the measurement layer. Nothing from v0.3 is removed.
+
+| Area | Added |
+| --- | --- |
+| Closed-loop engine | `engine/langgraph_lab_exp.py` runs a `ticket -> work -> verify -> receipt` loop with a policy-injected group and a no-policy control group, and scores four indicators (report format, policy fingerprint, real clauses, evidence). `--selftest` runs on stubs: zero API calls, zero keys. See [closed-loop-engine.md](docs/closed-loop-engine.md) |
+| Measured results | The authors' 2x2 runs on two free-tier models: with the policy injected, every indicator scored 100% for the policy group and 0% for the control group, on both models. Scores in [results/](results/); raw outputs withheld |
 
 ## What's new in v0.3
 
@@ -97,6 +107,7 @@ v0.2 adds what running the framework taught us. Nothing from v0.1 is removed.
 | 🧭 [`docs/usage-guide.md`](docs/usage-guide.md) | Step-by-step adoption for one workflow, with weak-versus-strong examples |
 | 🔎 [`docs/case-study.md`](docs/case-study.md) | How the authors run it, what failed, and the trade-offs accepted |
 | 🧪 [`docs/test-report-v0.3.md`](docs/test-report-v0.3.md) | Independent AI-agent test record for v0.3; not a certification |
+| 🔂 [`docs/closed-loop-engine.md`](docs/closed-loop-engine.md) | The runnable measurement layer: policy-injected vs. control loop, four scored indicators |
 | 📝 [`examples/work-order.example.yaml`](examples/work-order.example.yaml) | Blank work-order template |
 | 📄 [`examples/receipt.example.json`](examples/receipt.example.json) | Blank receipt template |
 
@@ -146,6 +157,15 @@ cat examples/receipt.success.json
 ```
 
 Expected: the third command ends with `RESULT status=success exit_code=0 expected_status=success`, and the receipt shows `"status": "success"` with `"exit_code": 0`.
+**Run the closed-loop engine's selftest** (zero API calls, zero keys; details in [`closed-loop-engine.md`](docs/closed-loop-engine.md)):
+
+```bash
+pip install -r requirements.txt
+python engine/langgraph_lab_exp.py --selftest
+```
+
+Expected: the last line is `SELFTEST=1`.
+
 
 ## 06 · Design principles
 
@@ -171,7 +191,7 @@ Expected: the third command ends with `RESULT status=success exit_code=0 expecte
 | Contributing | See [CONTRIBUTING.md](CONTRIBUTING.md): use fictional examples; never include real customers, credentials or internal paths |
 | Security | See [SECURITY.md](SECURITY.md): do not post exploitable details in public issues |
 | Docs and templates | CC BY-SA 4.0 ([LICENSE-DOCS.md](LICENSE-DOCS.md)) |
-| Code | Apache-2.0 ([LICENSE-CODE.md](LICENSE-CODE.md)); covers the dry-run demo in `scripts/` and `tests/` |
+| Code | Apache-2.0 ([LICENSE-CODE.md](LICENSE-CODE.md)); covers the dry-run demo and the closed-loop engine in `scripts/`, `engine/` and `tests/` |
 | Brand | Brand names, trademarks and logos are not licensed under the above |
 
 ---
@@ -187,11 +207,11 @@ Expected: the third command ends with `RESULT status=success exit_code=0 expecte
 AOGF（Agent Operations Governance Framework）是一份**不綁定模型或供應商**的治理白皮書，附空白模板。它把「誰交辦、能做什麼、誰核准、什麼時候必須停、做完怎麼驗收」寫成可落地的工作單與檢查點，讓工程、平台與資安團隊用同一套語言管理 AI 代理。
 
 > [!IMPORTANT]
-> **這個儲存庫只有白皮書、空白框架，和一個在本機跑的小示範。**
+> **這個儲存庫有白皮書、空白框架、一個本機小示範，和一套閉環量測引擎。**
 >
 > | 有 | 沒有 |
 > |---|---|
-> | 治理框架說明（角色、流程、檢查點、紀錄欄位） | 任何正式環境用的程式、工具或服務（唯一的程式是本機[乾跑示範](docs/minimal-demo.md#zh-tw)） |
+> | 治理框架說明（角色、流程、檢查點、紀錄欄位） | 任何正式環境部署、託管服務或作者自己的規則原文（這裡的程式＝本機[乾跑示範](docs/minimal-demo.md#zh-tw)＋[閉環引擎](docs/closed-loop-engine.zh-TW.md)） |
 > | 空白的工作單與收據模板（欄位都是空的） | 任何組織的規則原文、門檻或內部程序 |
 > | 使用說明，以及一份作者自身運作的高層次案例 | 該運作環境的操作細節 |
 > | 設計原則與範圍限制 | 第三方認證、合規證明或效果保證 |
@@ -204,6 +224,15 @@ AOGF（Agent Operations Governance Framework）是一份**不綁定模型或供�
 
 > [!TIP]
 > **實際運作中的 MVP：一套系統、三個部分。** 這套框架就是我們 AI 工具站 **[ampm-aiops.com](https://ampm-aiops.com/?utm_source=github&utm_medium=readme&utm_campaign=aogf)** 背後的治理系統，網站每天由 AI 代理在這套系統下運作。它的產出——公開的 AI 工具價格資料，每一筆都附官方來源與查核日期——公開在 **[awesome-ai-tools-pricing](https://github.com/AMPM-AIOPS-HQ/awesome-ai-tools-pricing)**。
+
+## v0.4 新增了什麼
+
+v0.4 加入閉環引擎：量測層。v0.3 的內容沒有移除。
+
+| 範圍 | 新增 |
+| --- | --- |
+| 閉環引擎 | `engine/langgraph_lab_exp.py` 跑 `ticket -> work -> verify -> receipt` 閉環：一組注入政策、一組不注入，量四個指標（回報格式、政策指紋、真實條號、證據）。`--selftest` 用假樁：零 API、零金鑰。見 [closed-loop-engine.zh-TW.md](docs/closed-loop-engine.zh-TW.md) |
+| 實測數據 | 作者在兩顆免費檔位模型各跑 2x2：政策注入後，兩顆模型都是政策組四指標全 100%、對照組全 0%。分數在 [results/](results/)；模型原文不公開 |
 
 ## v0.3 新增了什麼
 
@@ -257,6 +286,7 @@ v0.2 加入的是實際運作這套框架之後學到的事。v0.1 的內容沒�
 | 🧭 [`docs/usage-guide.md`](docs/zh-TW/usage-guide.md) | 一條流程的逐步導入，附「寫得弱／寫得強」對照 |
 | 🔎 [`docs/case-study.md`](docs/zh-TW/case-study.md) | 作者自己怎麼運作、出過什麼問題、接受了哪些取捨 |
 | 🧪 [`docs/test-report-v0.3.md`](docs/test-report-v0.3.md) | v0.3 AI 代理獨立實測紀錄；非正式認證 |
+| 🔂 [`docs/closed-loop-engine.zh-TW.md`](docs/closed-loop-engine.zh-TW.md) | 可跑的量測層：政策注入組對照組閉環、四指標計分 |
 | 📝 [`examples/work-order.example.yaml`](examples/work-order.example.yaml) | 工作單空白模板 |
 | 📄 [`examples/receipt.example.json`](examples/receipt.example.json) | 收據空白模板 |
 
@@ -306,6 +336,15 @@ cat examples/receipt.success.json
 ```
 
 預期結果：第三行最後印出 `RESULT status=success exit_code=0 expected_status=success`，收據裡是 `"status": "success"`、`"exit_code": 0`。
+**跑閉環引擎的自我測試**（零 API、零金鑰；說明見 [`closed-loop-engine.zh-TW.md`](docs/closed-loop-engine.zh-TW.md)）：
+
+```bash
+pip install -r requirements.txt
+python engine/langgraph_lab_exp.py --selftest
+```
+
+預期結果：最後一行是 `SELFTEST=1`。
+
 
 ## 06 · 設計原則
 
@@ -331,7 +370,7 @@ cat examples/receipt.success.json
 | 修訂建議 | 見 [CONTRIBUTING.md](docs/zh-TW/CONTRIBUTING.md)：使用虛構範例，勿放入真實客戶、憑證或內部路徑 |
 | 安全回報 | 見 [SECURITY.md](docs/zh-TW/SECURITY.md)：勿在公開議題張貼可利用細節 |
 | 文件與模板授權 | CC BY-SA 4.0（[LICENSE-DOCS.md](LICENSE-DOCS.md)） |
-| 程式碼授權 | Apache-2.0（[LICENSE-CODE.md](LICENSE-CODE.md)；適用 `scripts/` 與 `tests/` 裡的乾跑示範） |
+| 程式碼授權 | Apache-2.0（[LICENSE-CODE.md](LICENSE-CODE.md)；適用 `scripts/`、`engine/` 與 `tests/` 裡的乾跑示範與閉環引擎） |
 | 品牌 | 品牌名稱、商標與標誌不在上述授權範圍內 |
 
 ---
